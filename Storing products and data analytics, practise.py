@@ -8,7 +8,7 @@ def pocket_money_data():
     if os.path.exist(MINI_FILE):
         with open("MINI_FILE", "r") as f:
            return json.load(f)
-    return {}
+    return FileNotFoundError
     #Adds new data for today
 def save_expenses(amount , category):
     """Stores today's expenses"""
