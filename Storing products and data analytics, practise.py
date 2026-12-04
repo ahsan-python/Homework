@@ -5,10 +5,11 @@ MINI_FILE = "pocket_money.json"
     #Reviews data which was stored
 def pocket_money_data():
     """Uploads all the expenses in the file"""
-    if os.path.exist(MINI_FILE):
-        with open("MINI_FILE", "r") as f:
+    if os.path.exists(MINI_FILE):
+        with open(MINI_FILE, "r") as f:
            return json.load(f)
-    return FileNotFoundError
+    else:
+           return {}
     #Adds new data for today
 def save_expenses(amount , category):
     """Stores today's expenses"""
